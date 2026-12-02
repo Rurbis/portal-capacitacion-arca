@@ -1,0 +1,182 @@
+.bahia {
+  position: relative;
+  display: block;
+  min-height: 17rem;
+  overflow: hidden;
+  border-radius: 3px;
+  color: var(--tinta);
+  text-decoration: none;
+  background: var(--interior);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bahia:focus-visible {
+  outline: 3px solid var(--rojo);
+  outline-offset: 4px;
+}
+
+.bahia-interior {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 70% at 50% 100%, #2b2b2b 0%, var(--interior) 70%);
+}
+
+/* La imagen ocupa la franja baja: es lo que se ve cuando la cortina se asoma */
+.bahia-interior img,
+.bahia-interior video {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 42%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* Cortina de aluminio: nervaduras finas de 1px */
+.cortina {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--aluminio) 0 calc(var(--nervadura) - 1px),
+    var(--aluminio-linea) calc(var(--nervadura) - 1px) var(--nervadura)
+  );
+  border-bottom: 1px solid var(--aluminio-sombra);
+  will-change: transform;
+}
+
+/* sombra que deja la cortina sobre el interior cuando se levanta */
+.cortina::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 1.25rem;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.45), transparent);
+  pointer-events: none;
+}
+
+.cortina-cinta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24%;
+  height: 16%;
+  color: var(--rojo);
+  pointer-events: none;
+}
+
+.cortina-cinta-trazo {
+  width: 100%;
+  height: 100%;
+}
+
+.cortina-cinta--completa {
+  display: none;
+}
+
+/* La calcomanía va en la parte baja: sigue visible cuando la cortina se asoma */
+.calcomania {
+  position: absolute;
+  left: clamp(1.25rem, 2.2vw, 1.875rem);
+  bottom: 2.25rem;
+  right: 6.75rem;
+}
+
+.calcomania-titulo {
+  font-size: clamp(1.875rem, 1rem + 1.7vw, 2.625rem);
+  line-height: 1;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  font-stretch: 88%;
+}
+
+.calcomania-sub {
+  margin-top: 0.55rem;
+  max-width: 26ch;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.calcomania-meta {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  color: var(--tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.sello-visto {
+  position: absolute;
+  top: clamp(1.25rem, 2vw, 1.75rem);
+  right: clamp(1.25rem, 2vw, 1.75rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.5rem;
+  border: 1.5px solid var(--rojo-tinta);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.85);
+  color: var(--rojo-tinta);
+  font-size: 0.875rem;
+  font-weight: 650;
+  transform: rotate(-6deg);
+}
+
+.bahia-play {
+  position: absolute;
+  right: clamp(1.25rem, 2vw, 1.75rem);
+  bottom: 2.25rem;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  padding-left: 0.2rem;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: var(--blanco);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.2);
+  transition:
+    transform 0.4s var(--ease-salida),
+    box-shadow 0.4s var(--ease-salida);
+}
+
+.bahia:hover .bahia-play,
+.bahia:focus-visible .bahia-play {
+  transform: scale(1.07);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.24);
+}
+
+.bahia:active .bahia-play {
+  transform: scale(0.97);
+}
+
+.bahia-asa {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  width: 4.5rem;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: var(--aluminio-asa);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 56.24em) {
+  .bahia {
+    min-height: 19rem;
+  }
+  .cortina-cinta {
+    top: 9%;
+    height: 14%;
+  }
+  .cortina-cinta--tramo {
+    display: none;
+  }
+  .cortina-cinta--completa {
+    display: block;
+  }
+}

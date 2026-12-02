@@ -1,0 +1,134 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-02T04:36:00.695Z",
+        "reason": "assistant decision: throwaway decision-page sketch (gitignored, text renders as skeleton bars); real build self-hosts its own face"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-12-02T04:36:00.847Z",
+        "reason": "assistant decision: throwaway decision-page sketch (gitignored, text renders as skeleton bars); real build self-hosts its own face"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-12-02T04:36:01.029Z",
+        "reason": "assistant decision: throwaway decision-page sketch (gitignored, text renders as skeleton bars); real build self-hosts its own face"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-02T04:36:01.222Z",
+        "reason": "assistant decision: throwaway decision-page sketch, not shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon-r1.html"
+        ],
+        "createdAt": "2026-12-02T04:49:58.531Z",
+        "reason": "assistant decision: throwaway canon sketch, not shipped"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/camion-refinado.html"
+        ],
+        "createdAt": "2026-12-02T04:50:46.189Z",
+        "reason": "assistant decision: detector reads text over the dark bay behind a light shutter layer; throwaway sketch"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/camion-refinado.html"
+        ],
+        "createdAt": "2026-12-02T04:51:18.246Z",
+        "reason": "assistant decision: decal text is absolutely inset 26-28px inside the bay; detector misreads it; throwaway sketch"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-02T05:27:15.723Z",
+        "reason": "assistant decision: spent decision-round sketch, gitignored, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/camion-refinado.html"
+        ],
+        "createdAt": "2026-12-02T05:27:15.918Z",
+        "reason": "assistant decision: spent decision-round sketch, gitignored, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon-r1.html"
+        ],
+        "createdAt": "2026-12-02T05:27:16.114Z",
+        "reason": "assistant decision: spent decision-round sketch, gitignored, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/canon.html"
+        ],
+        "createdAt": "2026-12-02T05:27:16.292Z",
+        "reason": "assistant decision: spent decision-round sketch, gitignored, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/linea-embotellado.html"
+        ],
+        "createdAt": "2026-12-02T05:27:16.482Z",
+        "reason": "assistant decision: spent decision-round sketch, gitignored, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-12-02T05:27:16.653Z",
+        "reason": "assistant decision: spent decision-round sketch, gitignored, never shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/reja-refresco.html"
+        ],
+        "createdAt": "2026-12-02T05:27:16.831Z",
+        "reason": "assistant decision: spent decision-round sketch, gitignored, never shipped"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+# Dependencias y build
+node_modules/
+dist/
+
+# Videos originales y procesados: viven en Cloudflare R2, no en git
+videos-originales/
+media/
+
+# Editor / sistema
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+
+# Archivos de trabajo de diseño (no se publican)
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/build/
+.impeccable/live/
+.impeccable/config.local.json
+
+# Capturas de herramientas de prueba
+.playwright-mcp/
+
+# Subtítulos: transcripción de los videos (nombres de colaboradores); se publican con la página
+public/subtitulos/
+
+# Caché local de Cloudflare Wrangler
+.wrangler/
+
+# Contenido real de la página (nombres, correos, textos de la empresa): nunca en GitHub
+src/content.private.js

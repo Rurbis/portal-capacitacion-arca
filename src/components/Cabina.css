@@ -1,0 +1,208 @@
+.cabina {
+  position: fixed;
+  inset: var(--aviso-alto) auto 0 0;
+  z-index: 20;
+  width: var(--cab-w);
+  display: flex;
+  flex-direction: column;
+  padding: 2.75rem 2rem 2.25rem;
+  overflow: hidden;
+  color: var(--blanco);
+  background:
+    radial-gradient(120% 55% at 0% 0%, rgb(255 255 255 / 0.13), transparent 60%),
+    linear-gradient(172deg, var(--rojo-claro) 0%, var(--rojo) 40%, var(--rojo-oscuro) 100%);
+}
+
+.cabina > *:not(.cabina-burbujas) {
+  position: relative;
+  z-index: 1;
+}
+
+.cabina-burbujas-movil {
+  display: none;
+}
+
+.cabina-logo {
+  display: inline-block;
+  border-radius: 0.375rem;
+}
+.cabina-logo img {
+  width: 11rem;
+  height: auto;
+}
+.cabina-logo:focus-visible,
+.pestana:focus-visible {
+  outline-color: var(--blanco);
+}
+
+.cabina-arca {
+  width: 6.5rem;
+  height: auto;
+  margin-top: 1.375rem;
+}
+
+.cabina-nav {
+  margin-top: 5.5rem;
+}
+
+.cabina-nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.pestana {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.375rem;
+  padding: 0 1rem;
+  border-radius: 0.625rem;
+  color: var(--blanco);
+  font-size: 1.375rem;
+  font-weight: 540;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background-color 0.25s var(--ease-salida);
+}
+
+.pestana:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.pestana-fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+
+.pestana-icono {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.35s var(--ease-salida);
+}
+
+.pestana:hover .pestana-icono {
+  transform: translateY(-2px);
+}
+
+.pestana-visto {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.2);
+}
+
+.cabina-cinta {
+  position: absolute !important;
+  left: 0;
+  right: 0;
+  bottom: 22%;
+  width: 100%;
+  height: 3.25rem;
+  opacity: 0.9;
+  z-index: 0 !important;
+}
+
+.cabina-nota {
+  margin-top: auto;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Celular y tableta: la cabina se vuelve barra superior con pestañas fijas */
+@media (max-width: 56.24em) {
+  .cabina {
+    display: contents;
+  }
+
+  .cabina-burbujas,
+  .cabina-cinta,
+  .cabina-nota {
+    display: none;
+  }
+
+  .cabina-marca {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem var(--margen);
+    color: var(--blanco);
+    background: linear-gradient(100deg, var(--rojo-claro), #c8000d);
+  }
+
+  .cabina-marca > *:not(.cabina-burbujas-movil) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cabina-burbujas-movil {
+    display: block;
+    --viaje: 5.5rem;
+  }
+
+  .cabina-logo img {
+    width: 7.25rem;
+  }
+
+  .cabina-arca {
+    width: 4.25rem;
+    margin-top: 0;
+  }
+
+  .cabina > .cabina-nav {
+    position: sticky;
+    top: var(--aviso-alto);
+    z-index: 30;
+    margin-top: 0;
+    padding: 0.375rem;
+    background: #b8000b;
+    box-shadow: 0 6px 14px rgb(0 0 0 / 0.14);
+  }
+
+  .cabina-nav ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+  }
+
+  .pestana {
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .pestana-icono {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .pestana-visto {
+    margin-left: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+@media (max-width: 22.5em) {
+  .pestana-icono {
+    display: none;
+  }
+}

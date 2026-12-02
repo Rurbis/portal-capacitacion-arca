@@ -1,0 +1,54 @@
+.burbujas {
+  --viaje: 105vh;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.burbuja {
+  position: absolute;
+  bottom: -1.5rem;
+  left: var(--x);
+  width: var(--t);
+  height: var(--t);
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  opacity: 0;
+  animation: burbuja-sube var(--d) linear var(--r) infinite;
+  will-change: transform, opacity;
+}
+
+.burbuja--llena {
+  background: rgb(255 255 255 / 0.22);
+  border-color: rgb(255 255 255 / 0.35);
+}
+
+@keyframes burbuja-sube {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--o);
+  }
+  50% {
+    transform: translate3d(var(--w), calc(var(--viaje) * -0.5), 0);
+  }
+  88% {
+    opacity: var(--o);
+  }
+  100% {
+    transform: translate3d(0, calc(var(--viaje) * -1), 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burbuja {
+    animation: none;
+    opacity: var(--o);
+    bottom: auto;
+    top: calc(var(--x) * 0.9);
+  }
+}

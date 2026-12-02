@@ -1,0 +1,49 @@
+.aviso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.45rem var(--margen);
+  background: var(--chasis);
+  color: var(--chasis-texto);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.aviso p {
+  max-width: 110ch;
+}
+
+.aviso strong {
+  color: var(--blanco);
+  font-weight: 620;
+}
+
+.aviso-icono {
+  flex: none;
+  color: var(--blanco);
+}
+
+.aviso-corto {
+  display: none;
+}
+
+@media (max-width: 40em) {
+  .aviso {
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 0.75rem;
+  }
+  .aviso-largo {
+    display: none;
+  }
+  .aviso-corto {
+    display: inline;
+  }
+}
